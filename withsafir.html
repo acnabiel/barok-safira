@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shafira 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --secondary-pink: #ff7eb3;
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            min-height: 200vh; /* Ditambah supaya bisa scroll lebih panjang */
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* OVERLAY OPENER */
+        .open {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .card-envelope {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            opacity: 0;
+        }
+
+        .header-img { width: 150px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            margin-bottom: 100px; /* Jarak antar card */
+            position: relative;
+            z-index: 2;
+        }
+
+        /* PHOTO STYLE */
+        .photo-memories {
+            position: absolute;
+            width: 150px;
+            height: 180px;
+            background: white;
+            padding: 10px;
+            padding-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            opacity: 0; /* Mulai dari tidak terlihat */
+        }
+
+        .photo-memories img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        /* Posisi Foto */
+        .p-left { left: -180px; top: 20px; transform: rotate(-10deg); }
+        .p-right { right: -180px; top: 150px; transform: rotate(10deg); }
+
+        .title-name { font-family: 'Pacifico', cursive; font-size: 2.5rem; margin-bottom: 10px; }
+        .message-text { font-size: 1.1rem; line-height: 1.6; margin: 15px 0; opacity: 0; }
+
+        .love-btn { font-size: 50px; color: #fff; cursor: pointer; animation: heartBeat 1.5s infinite; }
+        @keyframes heartBeat { 0% {transform:scale(1)} 50% {transform:scale(1.2)} 100% {transform:scale(1)} }
+
+        .confetti { position: fixed; pointer-events: none; z-index: 99; }
+        .scroll-down { font-size: 0.9rem; margin-top: 10px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} }
+
+        /* Responsive untuk HP agar foto tidak keluar layar */
+        @media (max-width: 800px) {
+            .photo-memories { width: 100px; height: 130px; }
+            .p-left { left: -20px; top: -140px; }
+            .p-right { right: -20px; top: auto; bottom: -140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="open" id="opener">
+        <div class="card-envelope" id="startBtn">
+            <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Mail">
+            <h2 style="color: #ff758c; margin-top: 15px;">Ada pesan spesial...</h2>
+            <p style="color: #666;">Klik untuk membuka</p>
+        </div>
+    </div>
+
+    <div class="container" id="mainContent">
+        <img src="https://cdn-icons-png.flaticon.com/512/742/742751.png" class="header-img">
+        <h1 class="title-name">Happy Birthday!</h1>
+        <p class="scroll-down">Scroll pelan-pelan ya ❤️</p>
+        
+        <!-- card 1 -->
+        <div class="glass-card scroll-reveal">
+            <div class="photo-memories p-left">
+                <img src="momen.jpg" alt="Kenangan 1">
+            </div>
+
+            <p class="message-text">Haii Shafira sayang... 💖</p>
+            <p class="message-text">Ingat nggakk foto di samping? Itu momen favorit aku bareng kamu.</p>
+        </div>
+         
+        <!-- card 2 -->
+        <div class="glass-card scroll-reveal">
+            <div class="photo-memories p-right">
+                <img src="momen2.jpg" alt="Kenangan 2">
+            </div>
+
+            <p class="message-text">Selamat ulang tahun ya! Semoga di usiamu yang sekarang, kamu selalu bahagia.</p>
+            <p class="message-text">Terima kasih sudah menemaniku sejauh ini. Kamu hebat banget! ✨</p>
+        </div>
+
+        <!-- card 3 -->
+        <div class="glass-card scroll-reveal">
+            <div class="photo-memories p-left">
+                <img src="momen2.jpg" alt="Kenangan 2">
+            </div>
+
+            <p class="message-text">Selamat ulang tahun ya! Semoga di usiamu yang baru ini, kamu selalu bahagia.</p>
+            <p class="message-text">Terima kasih sudah menemaniku sejauh ini. Kamu hebat banget! ✨</p>
+        </div>
+
+        <!-- card wish -->
+        <div class="glass-card scroll-reveal">
+            <p class="message-text">Semoga semua impianmu tercapai satu per satu.</p>
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+            <p style="margin-bottom: 10px;">Tap hatinya untuk kejutan!</p>
+            <span class="material-icons-sharp love-btn" id="loveIcon">favorite</span>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const musikURL = "song.mp3"; 
+        const audio = new Audio(musikURL);
+        audio.loop = true;
+
+        const startBtn = document.getElementById('startBtn');
+        const opener = document.getElementById('opener');
+        const mainContent = document.getElementById('mainContent');
+
+        startBtn.addEventListener('click', () => {
+            audio.play().catch(e => console.log("Audio play blocked"));
+            gsap.to(opener, {
+                opacity: 0, duration: 1,
+                onComplete: () => {
+                    opener.style.display = 'none';
+                    initAnimations();
+                }
+            });
+        });
+
+        function initAnimations() {
+            gsap.to(mainContent, { opacity: 1, duration: 1 });
+
+            // Animasi teks otomatis untuk card pertama
+            gsap.to(".message-text", {
+                opacity: 1, y: -10, stagger: 1, duration: 0.8, ease: "power2.out"
+            });
+
+            // ANIMASI FOTO SAAT SCROLL
+            const photos = document.querySelectorAll('.photo-memories');
+            photos.forEach((photo) => {
+                gsap.to(photo, {
+                    scrollTrigger: {
+                        trigger: photo,
+                        start: "top 80%", // Mulai muncul saat foto berada di 80% layar
+                        toggleActions: "play none none none"
+                    },
+                    opacity: 1,
+                    scale: 1,
+                    x: (photo.classList.contains('p-left')) ? 20 : -20, // Gerakan masuk sedikit ke tengah
+                    duration: 1.5,
+                    ease: "elastic.out(1, 0.5)"
+                });
+            });
+        }
+
+        // Event Love Icon & Confetti tetap sama
+        document.getElementById('loveIcon').addEventListener('click', () => {
+            Swal.fire({
+                title: 'I Love You!',
+                text: 'Kamu adalah yang terbaik! ❤️',
+                confirmButtonColor: '#ff758c'
+            });
+            createHearts();
+        });
+
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'confetti';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(heart);
+                gsap.to(heart, {
+                    y: -window.innerHeight - 100,
+                    x: (Math.random() - 0.5) * 200,
+                    rotation: Math.random() * 360,
+                    duration: Math.random() * 2 + 2,
+                    onComplete: () => heart.remove()
+                });
+            }
+        }
+    </script>
+</body>
+</html>
